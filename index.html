@@ -10,29 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
       (function () {
-        document.documentElement.classList.add('no-theme-transition');
         try {
           if (localStorage.getItem('site-theme') === 'light') {
             document.documentElement.classList.add('light-theme');
-            const applyLightTheme = function () {
-              if (document.body) {
-                document.body.classList.add('light-theme');
-              }
-            };
-            if (document.body) {
-              applyLightTheme();
-            } else {
-              document.addEventListener('DOMContentLoaded', applyLightTheme, { once: true });
-            }
+            document.addEventListener('DOMContentLoaded', function () {
+              document.body.classList.add('light-theme');
+            }, { once: true });
           }
         } catch (e) {}
-        window.addEventListener('load', function () {
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              document.documentElement.classList.remove('no-theme-transition');
-            });
-          });
-        }, { once: true });
       })();
     </script>
     <link rel="stylesheet" href="css/style.css">

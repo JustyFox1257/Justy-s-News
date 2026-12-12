@@ -68,28 +68,18 @@ function escapeHtml(value) {
 }
 
 // Тема оформления
-function applyThemeState(isLight) {
-  document.documentElement.classList.add('no-theme-transition');
-  document.documentElement.classList.toggle('light-theme', isLight);
-  if (document.body) {
-    document.body.classList.toggle('light-theme', isLight);
-  }
+const savedTheme = localStorage.getItem('site-theme');
+if (savedTheme === 'light') {
+  document.body.classList.add('light-theme');
+  if (themeToggleBtn) themeToggleBtn.textContent = 'Тёмная тема';
+}
+
+themeToggleBtn?.addEventListener('click', () => {
+  const isLight = document.body.classList.toggle('light-theme');
+  localStorage.setItem('site-theme', isLight ? 'light' : 'dark');
   if (themeToggleBtn) {
     themeToggleBtn.textContent = isLight ? 'Тёмная тема' : 'Светлая тема';
   }
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      document.documentElement.classList.remove('no-theme-transition');
-    });
-  });
-}
-
-applyThemeState(localStorage.getItem('site-theme') === 'light');
-
-themeToggleBtn?.addEventListener('click', () => {
-  const nextIsLight = !document.body.classList.contains('light-theme');
-  localStorage.setItem('site-theme', nextIsLight ? 'light' : 'dark');
-  applyThemeState(nextIsLight);
 });
 
 // Модальное окно авторизации

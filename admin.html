@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Админ-панель — Justy's News</title>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem('theme'); // замени на свой ключ, если он называется иначе
+          if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            // или document.documentElement.classList.add('light-theme'); — как у тебя устроено в CSS
+      }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

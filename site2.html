@@ -12,12 +12,18 @@
       (function () {
         document.documentElement.classList.add('no-theme-transition');
         try {
-          // Замени 'theme' на свой ключ из localStorage, если он называется иначе
-          if (localStorage.getItem('theme') === 'light') {
+          if (localStorage.getItem('site-theme') === 'light') {
             document.documentElement.classList.add('light-theme');
-            document.addEventListener('DOMContentLoaded', function () {
-              document.body.classList.add('light-theme');
-            });
+            const applyLightTheme = function () {
+              if (document.body) {
+                document.body.classList.add('light-theme');
+              }
+            };
+            if (document.body) {
+              applyLightTheme();
+            } else {
+              document.addEventListener('DOMContentLoaded', applyLightTheme, { once: true });
+            }
           }
         } catch (e) {}
         window.addEventListener('load', function () {
@@ -26,7 +32,7 @@
               document.documentElement.classList.remove('no-theme-transition');
             });
           });
-        });
+        }, { once: true });
       })();
     </script>
     <link rel="stylesheet" href="css/style.css">

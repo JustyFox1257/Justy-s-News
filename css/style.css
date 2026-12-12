@@ -45,10 +45,22 @@ body.light-theme {
 /* ==========================================
    БАЗОВЫЕ СТИЛИ И ТИПОГРАФИКА
    ========================================== */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Отключаем переходные анимации при загрузке страницы и мгновенном применении темы,
+   чтобы при переходе между страницами не было мигания и пролагов */
+html.no-theme-transition,
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+  animation-delay: 0s !important;
 }
 
 body {
@@ -61,7 +73,7 @@ body {
   padding: 20px;
   position: relative;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4 {
@@ -100,7 +112,8 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  transition: opacity 0.35s ease, background 0.35s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
 }
 
 body::before {

@@ -13,6 +13,8 @@ import {
 // Должен совпадать с ADMIN_EMAIL в js/script.js
 const ADMIN_EMAIL = 'pascal.water1257@gmail.com';
 
+const themeToggleBtn = document.getElementById('theme-toggle');
+
 const adminContent = document.getElementById('admin-content');
 const accessDenied = document.getElementById('access-denied');
 const adminEmailEl = document.getElementById('admin-email');
@@ -49,6 +51,26 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
+
+// Синхронизация темы оформления с <head> и localStorage
+function syncThemeState(isLight) {
+  document.documentElement.classList.toggle('light-theme', isLight);
+  if (document.body) {
+    document.body.classList.toggle('light-theme', isLight);
+  }
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = isLight ? 'Тёмная тема' : 'Светлая тема';
+  }
+}
+
+const initialIsLight = localStorage.getItem('site-theme') === 'light';
+syncThemeState(initialIsLight);
+
+themeToggleBtn?.addEventListener('click', () => {
+  const nextIsLight = !document.body.classList.contains('light-theme');
+  localStorage.setItem('site-theme', nextIsLight ? 'light' : 'dark');
+  syncThemeState(nextIsLight);
+});
 
 function updateStats(games, requests) {
   const count = games.length;

@@ -4,33 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Анонсы игр — Justy's News</title>
-    <script>
-      (function () {
-        document.documentElement.classList.add('no-theme-transition');
-        try {
-          if (localStorage.getItem('site-theme') === 'light') {
-            document.documentElement.classList.add('light-theme');
-            const applyLightTheme = function () {
-              if (document.body) {
-                document.body.classList.add('light-theme');
-              }
-            };
-            if (document.body) {
-              applyLightTheme();
-            } else {
-              document.addEventListener('DOMContentLoaded', applyLightTheme, { once: true });
-            }
-          }
-        } catch (e) {}
-        window.addEventListener('load', function () {
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              document.documentElement.classList.remove('no-theme-transition');
-            });
-          });
-        }, { once: true });
-      })();
-    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

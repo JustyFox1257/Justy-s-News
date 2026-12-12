@@ -6,13 +6,23 @@
     <title>Анонсы игр — Justy's News</title>
     <script>
       (function () {
+        document.documentElement.classList.add('no-theme-transition');
         try {
-          const savedTheme = localStorage.getItem('theme'); // замени на свой ключ, если он называется иначе
-          if (savedTheme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
-            // или document.documentElement.classList.add('light-theme'); — как у тебя устроено в CSS
-      }
+          // Замени 'theme' на свой ключ из localStorage, если он называется иначе
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-theme');
+            document.addEventListener('DOMContentLoaded', function () {
+              document.body.classList.add('light-theme');
+            });
+          }
         } catch (e) {}
+        window.addEventListener('load', function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.remove('no-theme-transition');
+            });
+          });
+        });
       })();
     </script>
     <link rel="stylesheet" href="css/style.css">
